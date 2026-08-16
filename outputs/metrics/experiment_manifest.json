@@ -1,0 +1,515 @@
+{
+  "device": "cpu",
+  "models_trained": [
+    "image",
+    "text",
+    "multimodal"
+  ],
+  "feature_cache_key": "9df06db7d8",
+  "feature_dir": "C:\\Users\\Asus\\OneDrive\\Desktop\\multimodal-product-classifier-cnn-transformer\\outputs\\features\\9df06db7d8",
+  "split_csv": "C:\\Users\\Asus\\OneDrive\\Desktop\\multimodal-product-classifier-cnn-transformer\\data\\processed\\experiment_9df06db7d8.csv",
+  "feature_paths": {
+    "train": "C:\\Users\\Asus\\OneDrive\\Desktop\\multimodal-product-classifier-cnn-transformer\\outputs\\features\\9df06db7d8\\train.pt",
+    "validation": "C:\\Users\\Asus\\OneDrive\\Desktop\\multimodal-product-classifier-cnn-transformer\\outputs\\features\\9df06db7d8\\validation.pt",
+    "test": "C:\\Users\\Asus\\OneDrive\\Desktop\\multimodal-product-classifier-cnn-transformer\\outputs\\features\\9df06db7d8\\test.pt"
+  },
+  "data_summary": {
+    "dataset_root": "C:\\Users\\Asus\\.cache\\kagglehub\\datasets\\paramaggarwal\\fashion-product-images-small\\versions\\1",
+    "csv_audit": {
+      "raw_csv_records": 44446,
+      "parsed_rows": 44424,
+      "malformed_rows_skipped": 22,
+      "columns": [
+        "id",
+        "gender",
+        "masterCategory",
+        "subCategory",
+        "articleType",
+        "baseColour",
+        "season",
+        "year",
+        "usage",
+        "productDisplayName"
+      ],
+      "missing_by_column": {
+        "id": 0,
+        "gender": 0,
+        "masterCategory": 0,
+        "subCategory": 0,
+        "articleType": 0,
+        "baseColour": 15,
+        "season": 21,
+        "year": 1,
+        "usage": 317,
+        "productDisplayName": 7
+      }
+    },
+    "hierarchy_analysis": {
+      "masterCategory": {
+        "num_classes": 7,
+        "most_common": {
+          "Apparel": 21397,
+          "Accessories": 11274,
+          "Footwear": 9219,
+          "Personal Care": 2403,
+          "Free Items": 105,
+          "Sporting Goods": 25,
+          "Home": 1
+        },
+        "least_common": {
+          "Home": 1,
+          "Sporting Goods": 25,
+          "Free Items": 105,
+          "Personal Care": 2403,
+          "Footwear": 9219,
+          "Accessories": 11274,
+          "Apparel": 21397
+        },
+        "classes_below_50": 2
+      },
+      "subCategory": {
+        "num_classes": 45,
+        "most_common": {
+          "Topwear": 15402,
+          "Shoes": 7343,
+          "Bags": 3055,
+          "Bottomwear": 2694,
+          "Watches": 2542,
+          "Innerwear": 1808,
+          "Jewellery": 1079,
+          "Eyewear": 1073,
+          "Fragrance": 1011,
+          "Sandal": 963
+        },
+        "least_common": {
+          "Home Furnishing": 1,
+          "Vouchers": 1,
+          "Sports Accessories": 3,
+          "Wristbands": 4,
+          "Beauty Accessories": 4,
+          "Perfumes": 6,
+          "Umbrellas": 6,
+          "Water Bottle": 7,
+          "Bath and Body": 12,
+          "Hair": 19
+        },
+        "classes_below_50": 15
+      },
+      "articleType": {
+        "num_classes": 143,
+        "most_common": {
+          "Tshirts": 7067,
+          "Shirts": 3217,
+          "Casual Shoes": 2845,
+          "Watches": 2542,
+          "Sports Shoes": 2036,
+          "Kurtas": 1844,
+          "Tops": 1762,
+          "Handbags": 1759,
+          "Heels": 1323,
+          "Sunglasses": 1073
+        },
+        "least_common": {
+          "Body Wash and Scrub": 1,
+          "Shoe Laces": 1,
+          "Cushion Covers": 1,
+          "Hair Accessory": 1,
+          "Ipad": 1,
+          "Suits": 1,
+          "Mens Grooming Kit": 1,
+          "Rain Trousers": 2,
+          "Key chain": 2,
+          "Face Serum and Gel": 2
+        },
+        "classes_below_50": 73
+      }
+    },
+    "cleaning": {
+      "original_parsed_samples": 44424,
+      "samples_after_label_text_image_cleaning": 44419,
+      "rows_with_missing_labels_removed": 0,
+      "rows_with_invalid_ids_removed": 0,
+      "missing_titles_imputed": 7,
+      "missing_images_removed": 5,
+      "missing_image_ids": [
+        39403,
+        39410,
+        39401,
+        39425,
+        12347
+      ],
+      "corrupt_images_removed": 0,
+      "corrupt_images": [],
+      "rare_class_threshold": 50,
+      "rare_classes_removed": {
+        "Eyes": 43,
+        "Mufflers": 38,
+        "Shoe Accessories": 24,
+        "Sports Equipment": 21,
+        "Gloves": 20,
+        "Hair": 19,
+        "Bath and Body": 12,
+        "Water Bottle": 7,
+        "Perfumes": 6,
+        "Umbrellas": 6,
+        "Beauty Accessories": 4,
+        "Wristbands": 4,
+        "Sports Accessories": 3,
+        "Home Furnishing": 1,
+        "Vouchers": 1
+      },
+      "rare_class_rows_removed": 209,
+      "final_usable_samples": 44210,
+      "final_num_classes": 30,
+      "final_class_counts": {
+        "Topwear": 15398,
+        "Shoes": 7343,
+        "Bags": 3055,
+        "Bottomwear": 2693,
+        "Watches": 2542,
+        "Innerwear": 1808,
+        "Jewellery": 1079,
+        "Eyewear": 1073,
+        "Fragrance": 1011,
+        "Sandal": 963,
+        "Wallets": 933,
+        "Flip Flops": 913,
+        "Belts": 811,
+        "Socks": 698,
+        "Lips": 527,
+        "Dress": 478,
+        "Loungewear and Nightwear": 470,
+        "Saree": 427,
+        "Nails": 329,
+        "Makeup": 307,
+        "Headwear": 293,
+        "Ties": 258,
+        "Accessories": 129,
+        "Scarves": 118,
+        "Cufflinks": 108,
+        "Apparel Set": 106,
+        "Free Gifts": 104,
+        "Stoles": 90,
+        "Skin Care": 77,
+        "Skin": 69
+      }
+    },
+    "full_cleaned_samples": 44210,
+    "full_training_split_samples": 30946,
+    "full_validation_split_samples": 6632,
+    "training_sample_cap": 6000,
+    "validation_sample_cap": 2500,
+    "experiment_samples_encoded": 15132,
+    "split_sizes": {
+      "train": 6000,
+      "validation": 2500,
+      "test": 6632
+    },
+    "class_to_idx": {
+      "Accessories": 0,
+      "Apparel Set": 1,
+      "Bags": 2,
+      "Belts": 3,
+      "Bottomwear": 4,
+      "Cufflinks": 5,
+      "Dress": 6,
+      "Eyewear": 7,
+      "Flip Flops": 8,
+      "Fragrance": 9,
+      "Free Gifts": 10,
+      "Headwear": 11,
+      "Innerwear": 12,
+      "Jewellery": 13,
+      "Lips": 14,
+      "Loungewear and Nightwear": 15,
+      "Makeup": 16,
+      "Nails": 17,
+      "Sandal": 18,
+      "Saree": 19,
+      "Scarves": 20,
+      "Shoes": 21,
+      "Skin": 22,
+      "Skin Care": 23,
+      "Socks": 24,
+      "Stoles": 25,
+      "Ties": 26,
+      "Topwear": 27,
+      "Wallets": 28,
+      "Watches": 29
+    },
+    "idx_to_class": {
+      "0": "Accessories",
+      "1": "Apparel Set",
+      "2": "Bags",
+      "3": "Belts",
+      "4": "Bottomwear",
+      "5": "Cufflinks",
+      "6": "Dress",
+      "7": "Eyewear",
+      "8": "Flip Flops",
+      "9": "Fragrance",
+      "10": "Free Gifts",
+      "11": "Headwear",
+      "12": "Innerwear",
+      "13": "Jewellery",
+      "14": "Lips",
+      "15": "Loungewear and Nightwear",
+      "16": "Makeup",
+      "17": "Nails",
+      "18": "Sandal",
+      "19": "Saree",
+      "20": "Scarves",
+      "21": "Shoes",
+      "22": "Skin",
+      "23": "Skin Care",
+      "24": "Socks",
+      "25": "Stoles",
+      "26": "Ties",
+      "27": "Topwear",
+      "28": "Wallets",
+      "29": "Watches"
+    }
+  },
+  "training": {
+    "epochs_requested": 8,
+    "batch_size": 256,
+    "feature_batch_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "early_stopping_patience": 3,
+    "class_weight_formula": "N / (num_classes * class_count)",
+    "class_weights": [
+      11.7647066116333,
+      14.285715103149414,
+      0.4830917716026306,
+      1.8181818723678589,
+      0.5479452013969421,
+      13.333333969116211,
+      3.07692289352417,
+      1.3698630332946777,
+      1.6129032373428345,
+      1.459854006767273,
+      14.285715103149414,
+      5.0,
+      0.8163265585899353,
+      1.3698630332946777,
+      2.777777671813965,
+      3.125000238418579,
+      4.761904716491699,
+      4.44444465637207,
+      1.5267175436019897,
+      3.4482758045196533,
+      12.500000953674316,
+      0.20060180127620697,
+      22.22222137451172,
+      20.0,
+      2.1052632331848145,
+      16.666667938232422,
+      5.714285850524902,
+      0.09569377452135086,
+      1.574803113937378,
+      0.5797101259231567
+    ],
+    "elapsed_seconds": 1329.165902853012
+  },
+  "histories": {
+    "image": [
+      {
+        "epoch": 1,
+        "train_loss": 2.896682980855306,
+        "val_loss": 2.154014577865601,
+        "val_accuracy": 0.68,
+        "val_macro_f1": 0.4530675679336487,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.7997169256210328,
+        "val_loss": 1.4177992567062379,
+        "val_accuracy": 0.7568,
+        "val_macro_f1": 0.5156073724770701,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.3457411835988362,
+        "val_loss": 1.22630821018219,
+        "val_accuracy": 0.7528,
+        "val_macro_f1": 0.5555924258145805,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 4,
+        "train_loss": 1.080714836915334,
+        "val_loss": 1.1022178066253663,
+        "val_accuracy": 0.8,
+        "val_macro_f1": 0.6086279141823252,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.9300899365743002,
+        "val_loss": 1.0393660005569458,
+        "val_accuracy": 0.792,
+        "val_macro_f1": 0.6225898168004556,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.8177223097483317,
+        "val_loss": 0.9531673938751221,
+        "val_accuracy": 0.7644,
+        "val_macro_f1": 0.6164571848951325,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.7185958790779113,
+        "val_loss": 0.9625205381393432,
+        "val_accuracy": 0.7908,
+        "val_macro_f1": 0.6279330920605094,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.6668187335332235,
+        "val_loss": 0.947130482673645,
+        "val_accuracy": 0.7908,
+        "val_macro_f1": 0.6497699003662328,
+        "learning_rate": 0.001
+      }
+    ],
+    "text": [
+      {
+        "epoch": 1,
+        "train_loss": 3.3025627352396647,
+        "val_loss": 3.032387278366089,
+        "val_accuracy": 0.2784,
+        "val_macro_f1": 0.2139077515604094,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 2,
+        "train_loss": 2.7377669448852537,
+        "val_loss": 2.3909842433929445,
+        "val_accuracy": 0.5432,
+        "val_macro_f1": 0.39136523535078527,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 3,
+        "train_loss": 2.1377107944488527,
+        "val_loss": 1.8755686431884766,
+        "val_accuracy": 0.5816,
+        "val_macro_f1": 0.49635118724663607,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 4,
+        "train_loss": 1.711489356358846,
+        "val_loss": 1.554313013458252,
+        "val_accuracy": 0.6248,
+        "val_macro_f1": 0.5488813033135896,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 5,
+        "train_loss": 1.4141582438151041,
+        "val_loss": 1.3279020383834839,
+        "val_accuracy": 0.6744,
+        "val_macro_f1": 0.5521618313717703,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 6,
+        "train_loss": 1.2087034571965536,
+        "val_loss": 1.1500111528396606,
+        "val_accuracy": 0.7156,
+        "val_macro_f1": 0.5957325919204394,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 7,
+        "train_loss": 1.0949396149317423,
+        "val_loss": 1.0479864408493043,
+        "val_accuracy": 0.7564,
+        "val_macro_f1": 0.6687051845470346,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.9717017006874085,
+        "val_loss": 0.957388295173645,
+        "val_accuracy": 0.756,
+        "val_macro_f1": 0.652949855449967,
+        "learning_rate": 0.001
+      }
+    ],
+    "multimodal": [
+      {
+        "epoch": 1,
+        "train_loss": 2.9790378977457683,
+        "val_loss": 2.021760939025879,
+        "val_accuracy": 0.702,
+        "val_macro_f1": 0.39550716424294236,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.6459532601038616,
+        "val_loss": 1.230642686843872,
+        "val_accuracy": 0.7304,
+        "val_macro_f1": 0.6042485053287499,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.0215857547124227,
+        "val_loss": 0.8922911808013916,
+        "val_accuracy": 0.82,
+        "val_macro_f1": 0.6595176753201666,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.7291873405774434,
+        "val_loss": 0.7873817238807678,
+        "val_accuracy": 0.8644,
+        "val_macro_f1": 0.7159563447162527,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.5569910219510397,
+        "val_loss": 0.6544021968841552,
+        "val_accuracy": 0.7984,
+        "val_macro_f1": 0.7187061470081283,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.4464926052093506,
+        "val_loss": 0.6289572390556335,
+        "val_accuracy": 0.8396,
+        "val_macro_f1": 0.7073008092489289,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.3866661593119303,
+        "val_loss": 0.5757391158103943,
+        "val_accuracy": 0.8732,
+        "val_macro_f1": 0.7502234757671393,
+        "learning_rate": 0.001
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.30158062557379406,
+        "val_loss": 0.5419302344322204,
+        "val_accuracy": 0.9108,
+        "val_macro_f1": 0.7815383528248749,
+        "learning_rate": 0.001
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+torch>=2.2
+torchvision>=0.17
+transformers>=4.40,<6
+scikit-learn>=1.4
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+Pillow>=10.0
+tqdm>=4.66
+kagglehub>=0.3
+seaborn>=0.13
+gradio>=4.0
+jupyter>=1.0
+pytest>=8.0
+

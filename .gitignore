@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# The Kaggle dataset must remain outside version control.
+data/*
+!data/.gitkeep
+
+# Generated model binaries and frozen feature caches are reproducible.
+outputs/checkpoints/*
+!outputs/checkpoints/.gitkeep
+outputs/features/
+
+# Notebook state
+.ipynb_checkpoints/
+
