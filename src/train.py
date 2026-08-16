@@ -361,9 +361,14 @@ def run_training(
         "device": str(device),
         "models_trained": models,
         "feature_cache_key": cache_key,
-        "feature_dir": str(feature_dir.resolve()),
-        "split_csv": str(split_path.resolve()),
-        "feature_paths": {key: str(value.resolve()) for key, value in feature_paths.items()},
+        # Runtime artifacts stay project-relative so manifests are portable and
+        # do not expose a developer's home directory when published.
+        "feature_dir": feature_dir.relative_to(CONFIG.project_root).as_posix(),
+        "split_csv": split_path.relative_to(CONFIG.project_root).as_posix(),
+        "feature_paths": {
+            key: value.relative_to(CONFIG.project_root).as_posix()
+            for key, value in feature_paths.items()
+        },
         "data_summary": data_summary,
         "training": {
             "epochs_requested": epochs,

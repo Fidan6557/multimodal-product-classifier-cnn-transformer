@@ -320,7 +320,7 @@
     "elapsed_seconds": 1329.165902853012
   },
   "data_summary": {
-    "dataset_root": "C:\\Users\\Asus\\.cache\\kagglehub\\datasets\\paramaggarwal\\fashion-product-images-small\\versions\\1",
+    "dataset_reference": "kagglehub://paramaggarwal/fashion-product-images-small",
     "csv_audit": {
       "raw_csv_records": 44446,
       "parsed_rows": 44424,

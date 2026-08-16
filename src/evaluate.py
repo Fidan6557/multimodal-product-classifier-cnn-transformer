@@ -30,6 +30,12 @@ from src.train import CHECKPOINT_NAMES, FeatureDataset, MODEL_TYPES, _forward_he
 from src.utils import get_device, load_json, save_json, set_seed
 
 
+def resolve_project_path(value: str | Path) -> Path:
+    """Resolve portable manifest paths against the repository root."""
+    path = Path(value)
+    return path if path.is_absolute() else CONFIG.project_root / path
+
+
 def predict(
     model: torch.nn.Module,
     model_type: str,
@@ -212,7 +218,11 @@ def run_evaluation(batch_size: int = 256) -> dict[str, Any]:
         raise FileNotFoundError("Train models first: python -m src.train --models all")
     manifest = load_json(manifest_path)
     device = get_device()
-    test_payload = torch.load(manifest["feature_paths"]["test"], map_location="cpu", weights_only=True)
+    test_payload = torch.load(
+        resolve_project_path(manifest["feature_paths"]["test"]),
+        map_location="cpu",
+        weights_only=True,
+    )
     loader = DataLoader(FeatureDataset(test_payload), batch_size=batch_size, shuffle=False)
     class_to_idx = manifest["data_summary"]["class_to_idx"]
     class_names = [name for name, _ in sorted(class_to_idx.items(), key=lambda item: item[1])]
@@ -278,7 +288,7 @@ def run_evaluation(batch_size: int = 256) -> dict[str, Any]:
     )
     plot_model_comparison(comparison)
 
-    test_metadata = pd.read_csv(manifest["split_csv"])
+    test_metadata = pd.read_csv(resolve_project_path(manifest["split_csv"]))
     test_metadata = test_metadata[test_metadata["split"] == "test"].copy()
     lookup = test_metadata.set_index("id")
     base = prediction_data["image"]
@@ -293,8 +303,14 @@ def run_evaluation(batch_size: int = 256) -> dict[str, Any]:
     predictions[CONFIG.text_column] = predictions["id"].map(lookup[CONFIG.text_column])
     predictions["image_path"] = predictions["id"].map(lookup["image_path"])
     error_frame = build_error_analysis(predictions)
-    error_frame.to_csv(CONFIG.metrics_dir / "error_analysis.csv", index=False)
     plot_qualitative_examples(error_frame)
+    # The full path is needed only while rendering the qualitative figure.
+    # Persist a dataset-relative reference suitable for public artifacts.
+    public_error_frame = error_frame.copy()
+    public_error_frame["image_path"] = public_error_frame["id"].map(
+        lambda product_id: f"images/{int(product_id)}.jpg"
+    )
+    public_error_frame.to_csv(CONFIG.metrics_dir / "error_analysis.csv", index=False)
 
     error_counts = {
         category: int(error_frame["error_categories"].str.contains(category, regex=False).sum())

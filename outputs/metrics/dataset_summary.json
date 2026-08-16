@@ -1,7 +1,7 @@
 {
   "dataset": {
     "kaggle_slug": "paramaggarwal/fashion-product-images-small",
-    "dataset_root": "C:\\Users\\Asus\\.cache\\kagglehub\\datasets\\paramaggarwal\\fashion-product-images-small\\versions\\1",
+    "dataset_reference": "kagglehub://paramaggarwal/fashion-product-images-small",
     "csv": {
       "raw_csv_records": 44446,
       "parsed_rows": 44424,

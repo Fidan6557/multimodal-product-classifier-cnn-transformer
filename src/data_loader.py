@@ -306,7 +306,7 @@ def prepare_data(
         "test": add_encoded_labels(test, class_to_idx, config.target_column),
     }
     summary = {
-        "dataset_root": str(root),
+        "dataset_reference": f"kagglehub://{config.kaggle_slug}",
         "csv_audit": csv_audit,
         "hierarchy_analysis": hierarchy,
         "cleaning": cleaning,

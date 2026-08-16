@@ -6,15 +6,15 @@
     "multimodal"
   ],
   "feature_cache_key": "9df06db7d8",
-  "feature_dir": "C:\\Users\\Asus\\OneDrive\\Desktop\\multimodal-product-classifier-cnn-transformer\\outputs\\features\\9df06db7d8",
-  "split_csv": "C:\\Users\\Asus\\OneDrive\\Desktop\\multimodal-product-classifier-cnn-transformer\\data\\processed\\experiment_9df06db7d8.csv",
+  "feature_dir": "outputs/features/9df06db7d8",
+  "split_csv": "data/processed/experiment_9df06db7d8.csv",
   "feature_paths": {
-    "train": "C:\\Users\\Asus\\OneDrive\\Desktop\\multimodal-product-classifier-cnn-transformer\\outputs\\features\\9df06db7d8\\train.pt",
-    "validation": "C:\\Users\\Asus\\OneDrive\\Desktop\\multimodal-product-classifier-cnn-transformer\\outputs\\features\\9df06db7d8\\validation.pt",
-    "test": "C:\\Users\\Asus\\OneDrive\\Desktop\\multimodal-product-classifier-cnn-transformer\\outputs\\features\\9df06db7d8\\test.pt"
+    "train": "outputs/features/9df06db7d8/train.pt",
+    "validation": "outputs/features/9df06db7d8/validation.pt",
+    "test": "outputs/features/9df06db7d8/test.pt"
   },
   "data_summary": {
-    "dataset_root": "C:\\Users\\Asus\\.cache\\kagglehub\\datasets\\paramaggarwal\\fashion-product-images-small\\versions\\1",
+    "dataset_reference": "kagglehub://paramaggarwal/fashion-product-images-small",
     "csv_audit": {
       "raw_csv_records": 44446,
       "parsed_rows": 44424,

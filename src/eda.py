@@ -90,7 +90,7 @@ def run_eda(verify_images: bool = True) -> dict[str, object]:
     summary = {
         "dataset": {
             "kaggle_slug": CONFIG.kaggle_slug,
-            "dataset_root": str(root),
+            "dataset_reference": f"kagglehub://{CONFIG.kaggle_slug}",
             "csv": csv_audit,
             "image_files_on_disk": len(list((root / "images").glob("*.jpg"))),
         },
