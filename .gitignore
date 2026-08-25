@@ -14,15 +14,12 @@ venv/
 .DS_Store
 Thumbs.db
 
-# The Kaggle dataset must remain outside version control.
+# Dataset faylları Git-ə əlavə olunmur.
 data/*
 !data/.gitkeep
 
-# Generated model binaries and frozen feature caches are reproducible.
-outputs/checkpoints/*
-!outputs/checkpoints/.gitkeep
-outputs/features/
+# Sonradan yaradılan nəticələr və model faylları
+outputs/
 
 # Notebook state
 .ipynb_checkpoints/
-
