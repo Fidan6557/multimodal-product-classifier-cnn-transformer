@@ -14,11 +14,11 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Dataset faylları Git-ə əlavə olunmur.
+# Dataset files are not committed to Git.
 data/*
 !data/.gitkeep
 
-# Sonradan yaradılan nəticələr və model faylları
+# Generated results and model files
 outputs/
 
 # Notebook state

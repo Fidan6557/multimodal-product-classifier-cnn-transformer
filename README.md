@@ -1,51 +1,51 @@
-# Şəkil və mətn əsasında məhsul təsnifatı
+# Image and Text-Based Product Classification
 
-Bu layihədə moda məhsulları məhsul şəkli və `productDisplayName` başlığı əsasında təsnif olunur. Həll sadə PyTorch notebook-u şəklində hazırlanıb.
+This project classifies fashion products based on both product images and their `productDisplayName` titles. The solution is implemented as a simple PyTorch notebook.
 
-Əsas notebook:
+## Main Notebook
 
-- `notebooks/multimodal_product_classifier.ipynb`
+* `notebooks/multimodal_product_classifier.ipynb`
 
-## Modellər
+## Models
 
-Eyni train, validation və test bölgüsündə üç model müqayisə olunur:
+Three models are compared using the same train, validation, and test splits:
 
-1. yalnız şəkil: ResNet18 xüsusiyyətləri və linear classifier;
-2. yalnız mətn: DistilBERT xüsusiyyətləri və linear classifier;
-3. şəkil + mətn: iki xüsusiyyət vektorunun birləşdirilməsi və kiçik classifier.
+1. **Image-only:** ResNet18 features with a linear classifier;
+2. **Text-only:** DistilBERT features with a linear classifier;
+3. **Image + Text:** concatenation of the image and text feature vectors followed by a small classifier.
 
-ResNet18 və DistilBERT dondurulub. Onların xüsusiyyətləri hər məlumat bölgüsü üçün yalnız bir dəfə çıxarılır.
+ResNet18 and DistilBERT are kept frozen. Their features are extracted only once for each data split.
 
 ## Dataset
 
-İstifadə olunan dataset Kaggle-dəki **Fashion Product Images (Small)** dataset-idir:
+The dataset used in this project is the **Fashion Product Images (Small)** dataset available on Kaggle:
 
 `paramaggarwal/fashion-product-images-small`
 
-Dataset lokalda tapılmasa, notebook onu KaggleHub vasitəsilə avtomatik endirir.
+If the dataset is not available locally, the notebook automatically downloads it using KaggleHub.
 
-EDA nəticəsinə əsasən hədəf kimi `subCategory` seçilib. Təmizləmədən sonra 44,399 məhsul və 40 sinif qalıb.
+Based on the EDA results, `subCategory` was selected as the target variable. After data cleaning, the final dataset contains **44,399 products across 40 classes**.
 
-## Real test nəticələri
+## Real Test Results
 
-| Model | Dəqiqlik | Macro-F1 |
-|---|---:|---:|
-| Yalnız şəkil | 0.8386 | 0.6314 |
-| Yalnız mətn | 0.7773 | 0.6006 |
-| Şəkil + mətn | 0.8336 | **0.6785** |
+| Model        | Accuracy |   Macro-F1 |
+| ------------ | -------: | ---------: |
+| Image-only   |   0.8386 |     0.6314 |
+| Text-only    |   0.7773 |     0.6006 |
+| Image + Text |   0.8336 | **0.6785** |
 
-Birləşmiş model ən yüksək macro-F1 nəticəsini əldə edib.
+The multimodal model achieved the highest **Macro-F1** score.
 
-## İşə salmaq
+## How to Run
 
 ```bash
 pip install -r requirements.txt
 jupyter lab
 ```
 
-Sonra notebook-u açıb cell-ləri yuxarıdan aşağı ardıcıllıqla işə salmaq lazımdır. GPU olmadıqda feature extraction uzun çəkə bilər.
+Then open the notebook and run the cells from top to bottom in order. Feature extraction may take a significant amount of time when running without a GPU.
 
-## Layihənin quruluşu
+## Project Structure
 
 ```text
 data/
